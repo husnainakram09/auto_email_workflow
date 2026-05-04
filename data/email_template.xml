@@ -1,0 +1,21 @@
+<odoo>
+    <data noupdate="1">
+
+        <record id="email_template_stage_change" model="mail.template">
+            <field name="name">Recruitment Stage Update</field>
+            <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+            <field name="subject">Your Application Status Updated</field>
+            <field name="email_from">{{ user.email }}</field>
+            <field name="email_to">{{ object.email_from }}</field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="body_html" type="html">
+                <p>Hello <t t-out="object.partner_name or 'Applicant'"/>,</p>
+                <p>Your application status has been updated.</p>
+                <p><b>New Stage:</b> <t t-out="object.stage_id.name"/></p>
+                <p>We will keep you updated.</p>
+                <p>Regards,<br/>HR Team</p>
+            </field>
+        </record>
+
+    </data>
+</odoo>
